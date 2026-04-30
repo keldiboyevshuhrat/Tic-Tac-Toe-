@@ -77,24 +77,58 @@ function logic(contentText, index) {
 
 
 
-    if (contentText == "O") {
-        arrayO.push(index + 1);
+    if (contentText != "") {
 
-        if (arrayO.length >= 3) {
+        let allArray = [];
+
+        if (contentText == "O") {
+            arrayO.push(index + 1);
+            console.log("arrayO = " + arrayO);
+            allArray = arrayO;
+        } else {
+            arrayX.push(index + 1);
+            console.log("arrayX = " + arrayX);
+
+            allArray = arrayX;
+        }
 
 
-            for (let index = 0; index < arrayO.length; index++) {
 
-                for (let index2 = index + 1; index2 < arrayO.length; index2++) {
+        console.log("all Rray ------------- " + allArray);
+
+        if (allArray.length >= 3) {
+
+            console.log("============================  : " + contentText);
+
+            for (let index = 0; index < allArray.length; index++) {
 
 
 
-                    let sonNatija = Math.ceil((arrayO[index] + arrayO[index2]) / 2);
+                for (let index2 = index + 1; index2 < allArray.length; index2++) {
 
 
-                    console.log(sonNatija);
-                    if (cols[sonNatija].textContent == contentText) {
-                        console.log("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%");
+
+                    let sonNatija = Math.ceil((allArray[index] + allArray[index2]) / 2);
+
+                    console.log(allArray);
+                    console.log(sonNatija - 1);
+
+                    if (cols[sonNatija - 1].textContent == contentText) {
+
+
+                        console.log(allArray[index], allArray[index2], sonNatija, contentText);
+
+
+
+
+                        if (answerLogic(allArray[index], allArray[index2], sonNatija, contentText)) {
+
+                            console.log("udalading **************************");
+                        } else {
+                            console.log("bolmadi iiiiiiiiiiiii");
+                        }
+                    } else {
+                        console.log("hato!");
                     }
 
 
@@ -112,24 +146,62 @@ function logic(contentText, index) {
 
 
     } else {
-        arrayX.push(index + 1);
+
     }
 
 
 
-
-
-
-    console.log(arrayO);
-    console.log(arrayX);
-
 };
 
 
+function answerLogic(index1, index2, index3, T) {
+
+    let arryIndex = [index1, index2, index3];
+
+    let arrey = [[], [], []];
 
 
+    for (let i = 0; i < 3; i++) {
 
 
+        if (arryIndex[i] >= 1 && arryIndex[i] <= 3) {
+            arrey[i].push(arryIndex[i]);
+        }
+
+        if (arryIndex[i] >= 4 && arryIndex[i] <= 6) {
+            arrey[i].push(arryIndex[i]);
+        }
+        if (arryIndex[i] >= 7 && arryIndex[i] <= 9) {
+            arrey[i].push(arryIndex[i]);
+        }
+    }
+
+
+    let count = 0;
+
+    for (let i = 0; i < 3; i++) {
+
+        console.log(arrey[i].length );
+        
+        if (arrey[i].length == 3) {
+            return true;
+        }
+
+
+        if (arrey[i].length == 1) {
+            count++;
+            console.log(count + "   count");
+        }
+
+    }
+
+    console.log(count + "             ----------------------");
+
+
+    return count == 3 ? true : false;
+
+
+}
 
 
 
